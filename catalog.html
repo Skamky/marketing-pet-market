@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог кормов для кошек — PetTaste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --secondary: #2D3436;
+            --accent: #00B894;
+            --warm: #FFEAA7;
+            --light: #F8F9FA;
+            --gray: #636E72;
+            --white: #FFFFFF;
+            --success: #00B894;
+            --warning: #FD79A8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary);
+            line-height: 1.6;
+            background: #FAFAFA;
+        }
+
+        /* Header - Matching Main Page */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .header-btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .header-btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .header-btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .header-btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+
+        .cart-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cart-icon:hover {
+            background: var(--warm);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            padding: 6rem 1rem 1rem;
+            background: var(--white);
+            border-bottom: 1px solid #EEE;
+        }
+
+        .breadcrumbs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb-link {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb-link:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb-separator {
+            color: var(--gray);
+        }
+
+        .breadcrumb-current {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: var(--white);
+            padding: 2rem 1rem;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .page-header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+            max-width: 800px;
+        }
+
+        .page-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .filter-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .filter-toggle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            transition: transform 0.3s;
+        }
+
+        .filter-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            transition: color 0.3s;
+        }
+
+        .filter-option:hover {
+            color: var(--primary);
+        }
+
+        .filter-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #E0E0E0;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .filter-checkbox.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .filter-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .filter-count {
+            margin-left: auto;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .price-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .price-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .filter-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .filter-reset {
+            width: 100%;
+            background: transparent;
+            color: var(--gray);
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            border: 2px solid #E0E0E0;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .filter-reset:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Catalog Content */
+        .catalog-content {
+            min-width: 0;
+        }
+
+        /* Sort & View */
+        .catalog-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .catalog-results {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .catalog-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: white;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            border-color: var(--primary);
+            background: var(--warm);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        .badge-hit {
+            background: var(--warning);
+            color: white;
+        }
+
+        .badge-vet {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge-box {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-new {
+            background: #6C5CE7;
+            color: white;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-brand {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-weight {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            background: rgba(255, 107, 53, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .stars {
+            color: #FFD700;
+        }
+
+        .rating-count {
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-tag {
+            font-size: 0.65rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .tag-weight {
+            background: #FFE0B2;
+            color: #E65100;
+        }
+
+        .tag-health {
+            background: #C8E6C9;
+            color: #2E7D32;
+        }
+
+        .tag-premium {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .tag-protein {
+            background: #F3E5F5;
+            color: #7B1FA2;
+        }
+
+        .product-characteristics {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-cart {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-cart:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-favorite {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .btn-favorite:hover {
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        .btn-favorite.active {
+            background: var(--warning);
+            border-color: var(--warning);
+            color: white;
+        }
+
+        .btn-sample {
+            width: 100%;
+            background: transparent;
+            color: var(--success);
+            padding: 0.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            border: 2px solid var(--success);
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .btn-sample:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+
+        .pagination-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .pagination-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pagination-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .pagination-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Micro Footer */
+        .micro-footer {
+            background: var(--white);
+            border-top: 1px solid #EEE;
+            padding: 1.5rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .micro-footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .micro-footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .micro-footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .micro-footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Cart Notification */
+        .cart-notification {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 2000;
+        }
+
+        .cart-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .cart-notification-icon {
+            font-size: 1.5rem;
+        }
+
+        .cart-notification-text {
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .catalog-controls {
+                flex-wrap: wrap;
+            }
+
+            .sort-select {
+                flex: 1;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.15s; }
+        .product-card:nth-child(3) { animation-delay: 0.2s; }
+        .product-card:nth-child(4) { animation-delay: 0.25s; }
+        .product-card:nth-child(5) { animation-delay: 0.3s; }
+        .product-card:nth-child(6) { animation-delay: 0.35s; }
+        .product-card:nth-child(7) { animation-delay: 0.4s; }
+        .product-card:nth-child(8) { animation-delay: 0.45s; }
+        .product-card:nth-child(9) { animation-delay: 0.5s; }
+        .product-card:nth-child(10) { animation-delay: 0.55s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🐾</div>
+                PetTaste
+            </a>
+            <nav class="nav">
+                <a href="#" class="nav-link">Каталог</a>
+                <a href="#" class="nav-link active">О сервисе</a>
+                <a href="#" class="nav-link">Блог</a>
+                <a href="#" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="header-btn header-btn-outline" onclick="openQuiz()">Пройти тест</button>
+                <button class="header-btn header-btn-primary">Войти</button>
+                <div class="cart-icon" onclick="openCart()">
+                    🛒
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs">
+        <div class="breadcrumbs-container">
+            <div class="breadcrumb-list">
+                <a href="index.html" class="breadcrumb-link">Главная</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="#" class="breadcrumb-link">Каталог</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="#" class="breadcrumb-link">Для кошек</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current">Снижение веса</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-container">
+            <h1 class="page-title">Корма для кошек: Снижение веса</h1>
+            <p class="page-subtitle">
+                Полнорационные корма супер-премиум класса. Выберите полную упаковку того вкуса, 
+                который понравился вашему питомцу в наборе пробников.
+            </p>
+            <div class="page-highlight">
+                ✨ Было в вашем персональном боксе: 3 товара
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <div class="filter-section">
+                <div class="filter-title">
+                    Цель питания
+                    <span class="filter-toggle active">▼</span>
+                </div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <div class="filter-checkbox checked"></div>
+                        Снижение веса
+                        <span class="filter-count">(10)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Поддержание веса
+                        <span class="filter-count">(24)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Для стерилизованных
+                        <span class="filter-count">(18)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Для активных
+                        <span class="filter-count">(12)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">
+                    Тип корма
+                    <span class="filter-toggle active">▼</span>
+                </div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <div class="filter-checkbox checked"></div>
+                        Сухой корм
+                        <span class="filter-count">(10)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Влажный корм
+                        <span class="filter-count">(15)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Лакомства
+                        <span class="filter-count">(8)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">
+                    Бренд
+                    <span class="filter-toggle active">▼</span>
+                </div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        KARMY
+                        <span class="filter-count">(2)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Pro Plan
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Royal Canin
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Hill's
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Acana
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Monge
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Brit
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Grandorf
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        Farmina
+                        <span class="filter-count">(1)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">
+                    Вес упаковки
+                    <span class="filter-toggle active">▼</span>
+                </div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        400 г (пробная)
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox checked"></div>
+                        1.5 кг
+                        <span class="filter-count">(5)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        1.8 кг
+                        <span class="filter-count">(1)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        2 кг
+                        <span class="filter-count">(3)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">
+                    Цена (₽)
+                    <span class="filter-toggle active">▼</span>
+                </div>
+                <div class="price-range">
+                    <input type="number" class="price-input" placeholder="От" value="350">
+                    <span>—</span>
+                    <input type="number" class="price-input" placeholder="До" value="2500">
+                </div>
+            </div>
+
+            <button class="filter-btn">Применить фильтры</button>
+            <button class="filter-reset">Сбросить все</button>
+        </aside>
+
+        <!-- Catalog Content -->
+        <div class="catalog-content">
+            <!-- Toolbar -->
+            <div class="catalog-toolbar">
+                <div class="catalog-results">
+                    Найдено: <strong>10 товаров</strong>
+                </div>
+                <div class="catalog-controls">
+                    <select class="sort-select">
+                        <option>По популярности</option>
+                        <option>По цене: возрастание</option>
+                        <option>По цене: убывание</option>
+                        <option>По рейтингу</option>
+                        <option>Сначала из вашего бокса</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active">▦</button>
+                        <button class="view-btn">☰</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <span class="product-badge badge-box">✓ В вашем боксе</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=KARMY+Chicken" alt="KARMY Adult Cat Chicken">
+                    </div>
+                    <div class="product-brand">KARMY</div>
+                    <h3 class="product-name">KARMY Adult Cat Chicken (для контроля веса)</h3>
+                    <span class="product-weight">1.5 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(89)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-weight">📉 Контроль веса</span>
+                        <span class="product-tag tag-health">🍗 Курица</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 32% • Жир 9% • Клетчатка 4%
+                    </div>
+                    <div class="product-price">890 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('KARMY Adult Cat Chicken')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <span class="product-badge badge-vet">🏥 Выбор ветеринаров</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=Pro+Plan+Weight" alt="Pro Plan Sterilised Weight Control">
+                    </div>
+                    <div class="product-brand">Pro Plan</div>
+                    <h3 class="product-name">Pro Plan Sterilised Weight Control с курицей</h3>
+                    <span class="product-weight">1.5 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(234)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-premium">⭐ Премиум</span>
+                        <span class="product-tag tag-weight">📉 -20% калорий</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 40% • Жир 12% • Клетчатка 6%
+                    </div>
+                    <div class="product-price">1 250 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('Pro Plan Sterilised Weight Control')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <span class="product-badge badge-box">✓ В вашем боксе</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=Royal+Canin+Light" alt="Royal Canin Light Weight Care">
+                    </div>
+                    <div class="product-brand">Royal Canin</div>
+                    <h3 class="product-name">Royal Canin Light Weight Care</h3>
+                    <span class="product-weight">2 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(178)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-weight">🥗 Клетчатка</span>
+                        <span class="product-tag tag-health">💚 Сытость</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 34% • Жир 11% • Клетчатка 8%
+                    </div>
+                    <div class="product-price">1 450 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('Royal Canin Light Weight Care')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <span class="product-badge badge-vet">🏥 Выбор ветеринаров</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=Hills+Metabolic" alt="Hill's Metabolic Weight Management">
+                    </div>
+                    <div class="product-brand">Hill's</div>
+                    <h3 class="product-name">Hill's Metabolic Weight Management</h3>
+                    <span class="product-weight">1.5 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(312)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-premium">⭐ Супер-премиум</span>
+                        <span class="product-tag tag-health">🔬 Клиника</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 38% • Жир 9% • Клетчатка 7%
+                    </div>
+                    <div class="product-price">1 680 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('Hill\'s Metabolic Weight Management')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <span class="product-badge badge-new">🌟 Холистик</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=Acana+Light" alt="Acana Light & Fit">
+                    </div>
+                    <div class="product-brand">Acana</div>
+                    <h3 class="product-name">Acana Light & Fit</h3>
+                    <span class="product-weight">1.8 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(156)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-protein">🌾 Без зерна</span>
+                        <span class="product-tag tag-protein">🥩 70% мяса</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 36% • Жир 10% • Клетчатка 5%
+                    </div>
+                    <div class="product-price">1 890 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('Acana Light & Fit')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=Monge+Sterilised" alt="Monge Superpremium Sterilised">
+                    </div>
+                    <div class="product-brand">Monge</div>
+                    <h3 class="product-name">Monge Superpremium Sterilised</h3>
+                    <span class="product-weight">1.5 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-count">(98)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-premium">💪 L-карнитин</span>
+                        <span class="product-tag tag-health">🇮🇹 Италия</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 33% • Жир 11% • Клетчатка 5%
+                    </div>
+                    <div class="product-price">1 150 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('Monge Superpremium Sterilised')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <span class="product-badge badge-hit">🔥 Хит</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=Brit+Weight" alt="Brit Care Cat Weight Control">
+                    </div>
+                    <div class="product-brand">Brit</div>
+                    <h3 class="product-name">Brit Care Cat Weight Control</h3>
+                    <span class="product-weight">2 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-count">(76)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-health">🐑 Ягненок</span>
+                        <span class="product-tag tag-health">🛡️ Гипоаллергенно</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 30% • Жир 8% • Клетчатка 7%
+                    </div>
+                    <div class="product-price">1 050 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('Brit Care Cat Weight Control')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <span class="product-badge badge-new">🌟 Холистик</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=Grandorf+Lamb" alt="Grandorf Adult Sterilised Lamb & Rice">
+                    </div>
+                    <div class="product-brand">Grandorf</div>
+                    <h3 class="product-name">Grandorf Adult Sterilised Lamb & Rice</h3>
+                    <span class="product-weight">2 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(145)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-premium">🌟 Холистик</span>
+                        <span class="product-tag tag-health">🍚 С рисом</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 35% • Жир 10% • Клетчатка 4%
+                    </div>
+                    <div class="product-price">2 150 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('Grandorf Adult Sterilised Lamb & Rice')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=Farmina+N%26D" alt="Farmina N&D Light Chicken & Pomegranate">
+                    </div>
+                    <div class="product-brand">Farmina</div>
+                    <h3 class="product-name">Farmina N&D Light Chicken & Pomegranate</h3>
+                    <span class="product-weight">1.5 кг</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(112)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-protein">🌾 Без зерна</span>
+                        <span class="product-tag tag-health">🍎 С гранатом</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 36% • Жир 11% • Клетчатка 6%
+                    </div>
+                    <div class="product-price">1 590 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('Farmina N&D Light Chicken & Pomegranate')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                    <button class="btn-sample">🎁 Попробовать пробник за 290₽</button>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card">
+                    <span class="product-badge badge-box">✓ В вашем боксе</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x300/F8F9FA/FF6B35?text=KARMY+Turkey" alt="KARMY Adult Cat Turkey">
+                    </div>
+                    <div class="product-brand">KARMY</div>
+                    <h3 class="product-name">KARMY Adult Cat Turkey (индейка)</h3>
+                    <span class="product-weight">400 г</span>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-count">(67)</span>
+                    </div>
+                    <div class="product-tags">
+                        <span class="product-tag tag-health">🦃 Индейка</span>
+                        <span class="product-tag tag-weight">📦 Пробный размер</span>
+                    </div>
+                    <div class="product-characteristics">
+                        Белок 31% • Жир 9% • Клетчатка 4%
+                    </div>
+                    <div class="product-price">350 ₽</div>
+                    <div class="product-actions">
+                        <button class="btn-cart" onclick="addToCart('KARMY Adult Cat Turkey')">
+                            🛒 В корзину
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn disabled">←</button>
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">→</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Micro Footer -->
+    <footer class="micro-footer">
+        <div class="micro-footer-content">
+            <div class="micro-footer-links">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Публичная оферта</a>
+                <a href="#">Контакты</a>
+                <a href="#">Возврат и обмен</a>
+            </div>
+            <div>© PetTaste, 2024 | ИП Петров А.А. | ОГРН XXXXXXXXXXX</div>
+            <div style="margin-top: 0.5rem;">📞 +7 (999) 000-00-00 | 📍 Москва</div>
+        </div>
+    </footer>
+
+    <!-- Cart Notification -->
+    <div class="cart-notification" id="cartNotification">
+        <span class="cart-notification-icon">✓</span>
+        <span class="cart-notification-text" id="cartNotificationText">Товар добавлен в корзину</span>
+    </div>
+
+    <script>
+        let cartCount = 0;
+        let favorites = [];
+
+        function openQuiz() {
+            window.location.href = 'index.html';
+        }
+
+        function addToCart(productName) {
+            cartCount++;
+            document.getElementById('cartBadge').textContent = cartCount;
+            
+            // Show notification
+            const notification = document.getElementById('cartNotification');
+            const notificationText = document.getElementById('cartNotificationText');
+            notificationText.textContent = `${productName} добавлен в корзину`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function toggleFavorite(btn) {
+            btn.classList.toggle('active');
+            if (btn.classList.contains('active')) {
+                btn.textContent = '♥';
+            } else {
+                btn.textContent = '♡';
+            }
+        }
+
+        function openCart() {
+            if (cartCount === 0) {
+                alert('Корзина пуста. Добавьте товары!');
+            } else {
+                alert(`В корзине ${cartCount} товаров. Переход к оформлению...`);
+            }
+        }
+
+        // Filter checkbox toggle
+        document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                this.classList.toggle('checked');
+            });
+        });
+
+        // Filter toggle
+        document.querySelectorAll('.filter-title').forEach(title => {
+            title.addEventListener('click', function() {
+                const toggle = this.querySelector('.filter-toggle');
+                const options = this.nextElementSibling;
+                toggle.classList.toggle('active');
+                if (toggle.classList.contains('active')) {
+                    options.style.display = 'flex';
+                } else {
+                    options.style.display = 'none';
+                }
+            });
+        });
+
+        // View toggle
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Pagination
+        document.querySelectorAll('.pagination-btn:not(.disabled)').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!this.classList.contains('disabled')) {
+                    document.querySelectorAll('.pagination-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Sort select
+        document.querySelector('.sort-select').addEventListener('change', function() {
+            const notification = document.getElementById('cartNotification');
+            const notificationText = document.getElementById('cartNotificationText');
+            notificationText.textContent = 'Товары отсортированы: ' + this.options[this.selectedIndex].text;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        });
+
+        // Filter buttons
+        document.querySelector('.filter-btn').addEventListener('click', function() {
+            const notification = document.getElementById('cartNotification');
+            const notificationText = document.getElementById('cartNotificationText');
+            notificationText.textContent = 'Фильтры применены';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        });
+
+        document.querySelector('.filter-reset').addEventListener('click', function() {
+            document.querySelectorAll('.filter-checkbox').forEach(cb => {
+                cb.classList.remove('checked');
+            });
+            document.querySelectorAll('.price-input').forEach(input => {
+                input.value = '';
+            });
+            
+            const notification = document.getElementById('cartNotification');
+            const notificationText = document.getElementById('cartNotificationText');
+            notificationText.textContent = 'Фильтры сброшены';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

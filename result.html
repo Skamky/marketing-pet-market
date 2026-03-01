@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ваш персональный бокс — PetTaste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --secondary: #2D3436;
+            --accent: #00B894;
+            --warm: #FFEAA7;
+            --light: #F8F9FA;
+            --gray: #636E72;
+            --white: #FFFFFF;
+            --success: #00B894;
+            --warning: #FD79A8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary);
+            line-height: 1.6;
+            background: #FAFAFA;
+        }
+
+        /* Header - Matching Main Page */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .header-btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .header-btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .header-btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .header-btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+
+        /* Success Banner */
+        .success-banner {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            padding: 8rem 1rem 3rem;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(0, 184, 148, 0);
+            }
+        }
+
+        .success-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .success-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .pet-info-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pet-info-badge span {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+        }
+
+        /* Box Preview Section */
+        .box-section {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--warm);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .box-image {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .box-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .box-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Products List */
+        .products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .product-item:hover {
+            border-color: var(--primary);
+            background: #FFF5F0;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Changed to contain to show full package */
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .product-weight {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            background: rgba(255, 107, 53, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .product-check {
+            width: 30px;
+            height: 30px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .product-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .product-tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .tag-weight {
+            background: #FFE0B2;
+            color: #E65100;
+        }
+
+        .tag-health {
+            background: #C8E6C9;
+            color: #2E7D32;
+        }
+
+        .tag-premium {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        /* Recommendation Note */
+        .recommendation-note {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .recommendation-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .recommendation-text {
+            font-size: 0.95rem;
+            color: var(--secondary);
+        }
+
+        .recommendation-text strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* Pricing Block */
+        .pricing-block {
+            background: linear-gradient(135deg, #F0FFF9 0%, #E6FFFA 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid var(--accent);
+        }
+
+        .pricing-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .pricing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-label {
+            color: var(--gray);
+        }
+
+        .pricing-value {
+            font-weight: 600;
+        }
+
+        .pricing-value.free {
+            color: var(--success);
+        }
+
+        .pricing-value.total {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .pricing-value.strike {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .savings-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-top: 3rem;
+        }
+
+        .steps-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 50px;
+            width: 2px;
+            height: calc(100% - 30px);
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 0.5rem;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Order Form Section */
+        .order-section {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-subtitle {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            transition: all 0.3s;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        .order-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 1.25rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .order-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .order-guarantee {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .order-guarantee a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-top: 3rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .testimonial-info {
+            flex: 1;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-pet {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .testimonial-stars {
+            color: #FFD700;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        /* Guarantee Badge */
+        .guarantee-box {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .guarantee-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .guarantee-text {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .guarantee-text strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Micro Footer */
+        .micro-footer {
+            background: var(--white);
+            border-top: 1px solid #EEE;
+            padding: 1.5rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .micro-footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .micro-footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .micro-footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .micro-footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-in:nth-child(1) { animation-delay: 0.1s; }
+        .animate-in:nth-child(2) { animation-delay: 0.2s; }
+        .animate-in:nth-child(3) { animation-delay: 0.3s; }
+        .animate-in:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-section {
+                position: static;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .main-content {
+                padding: 2rem 1rem;
+            }
+
+            .box-section,
+            .how-it-works,
+            .order-section,
+            .testimonials-section {
+                padding: 1.5rem;
+            }
+
+            .success-title {
+                font-size: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .products-list {
+                gap: 0.75rem;
+            }
+
+            .product-item {
+                padding: 0.75rem;
+            }
+
+            .product-image {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Order Success Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .modal-text {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header - Matching Main Page -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🐾</div>
+                PetTaste
+            </a>
+            <nav class="nav">
+                <a href="#" class="nav-link">Каталог</a>
+                <a href="#" class="nav-link">О сервисе</a>
+                <a href="#" class="nav-link">Блог</a>
+                <a href="#" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="header-btn header-btn-outline" onclick="openQuiz()">Пройти тест</button>
+                <button class="header-btn header-btn-primary">Войти</button>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Success Banner -->
+    <section class="success-banner">
+        <div class="success-icon">✓</div>
+        <h1 class="success-title">Готово! Рацион подобран для вашего кота</h1>
+        <p class="success-subtitle">
+            Мы собрали персональный набор пробников для снижения веса. 
+            Все корма подобраны с учётом возраста, текущего питания и цели похудения.
+        </p>
+        <div class="pet-info-badge">
+            🐱 Кот • Взрослый (5 лет) • Снижение веса • Сухой корм
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Recommendation Note -->
+                <div class="recommendation-note animate-in">
+                    <div class="recommendation-icon">🎯</div>
+                    <div class="recommendation-text">
+                        <strong>Почему выбраны именно эти корма?</strong>
+                        Для взрослого кота с лишним весом мы подобрали корма с повышенным содержанием белка, 
+                        сниженной калорийностью и добавлением L-карнитина для ускорения метаболизма. 
+                        Все варианты сохранят чувство сытости при меньшем количестве калорий.
+                    </div>
+                </div>
+
+                <!-- Box Preview Section -->
+                <section class="box-section animate-in">
+                    <h2 class="section-title">
+                        <span class="section-title-icon">📦</span>
+                        Что внутри вашего бокса
+                    </h2>
+                    
+                    <div class="box-image">
+                        <img src="https://image.qwenlm.ai/public_source/0f434efb-f70e-47b5-b633-2eb6ae3d1f41/15f53c8f0-276e-42a7-95f6-6d00b2b8e9a5.png" alt="Набор пробников PetTaste для кота">
+                        <span class="box-badge">🎁 3 пробника корма</span>
+                    </div>
+
+                    <div class="products-list">
+                        <div class="product-item">
+                            <div class="product-image">
+                                <img src="https://cdn.stroyparkdiy.ru/sites/default/files/%D0%9A%D0%BE%D1%80%D0%BC%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D1%88%D0%B5%D0%BA%20KARMY%20Adult%20%D0%9A%D1%83%D1%80%D0%B8%D1%86%D0%B0%20400%D0%B3.jpg" alt="KARMY Adult">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">KARMY Adult Chicken</div>
+                                <div class="product-desc">Сбалансированный корм с курицей для поддержания оптимального веса</div>
+                                <span class="product-weight">80 г</span>
+                                <div class="product-tags">
+                                    <span class="product-tag tag-weight">📉 Контроль веса</span>
+                                    <span class="product-tag tag-health">🏥 Натуральный состав</span>
+                                </div>
+                            </div>
+                            <div class="product-check">✓</div>
+                        </div>
+
+                        <div class="product-item">
+                            <div class="product-image">
+                                <img src="https://ir.ozone.ru/s3/multimedia-1-m/7432026286.jpg" alt="Pro Plan Weight">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Pro Plan Optirenal Weight Control</div>
+                                <div class="product-desc">Высокое содержание белка для сохранения мышечной массы при похудении</div>
+                                <span class="product-weight">80 г</span>
+                                <div class="product-tags">
+                                    <span class="product-tag tag-weight">📉 -20% калорий</span>
+                                    <span class="product-tag tag-premium">⭐ Премиум</span>
+                                </div>
+                            </div>
+                            <div class="product-check">✓</div>
+                        </div>
+
+                        <div class="product-item">
+                            <div class="product-image">
+                                <img src="https://colorlon-vtd.ru/upload/cssinliner_webp/iblock/e6b/6jliaa2nmyz0ox6pw6vknhdvdbkbuqby.webp" alt="Royal Canin Light">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Royal Canin Light Weight Care</div>
+                                <div class="product-desc">Снижает чувство голода благодаря высоким содержанием клетчатки</div>
+                                <span class="product-weight">80 г</span>
+                                <div class="product-tags">
+                                    <span class="product-tag tag-weight">🥗 Клетчатка</span>
+                                    <span class="product-tag tag-health">💚 Сытость</span>
+                                </div>
+                            </div>
+                            <div class="product-check">✓</div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Block -->
+                    <div class="pricing-block">
+                        <h3 class="pricing-title">💰 Прозрачное ценообразование</h3>
+                        <div class="pricing-row">
+                            <span class="pricing-label">Стоимость кормов в наборе</span>
+                            <span class="pricing-value strike">450 ₽</span>
+                        </div>
+                        <div class="pricing-row">
+                            <span class="pricing-label">Скидка за первый заказ</span>
+                            <span class="pricing-value free">-450 ₽</span>
+                        </div>
+                        <div class="pricing-row">
+                            <span class="pricing-label">Стоимость доставки</span>
+                            <span class="pricing-value">290 ₽</span>
+                        </div>
+                        <div class="pricing-row" style="padding-top: 1rem; border-top: 2px solid var(--accent);">
+                            <span class="pricing-label" style="font-weight: 700; font-size: 1.1rem;">Итого к оплате</span>
+                            <div>
+                                <span class="pricing-value total">290 ₽</span>
+                                <span class="savings-badge">Экономия 450 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guarantee Box -->
+                    <div class="guarantee-box">
+                        <div class="guarantee-icon">🛡️</div>
+                        <div class="guarantee-text">
+                            <strong>Гарантия «Съедобности»</strong>
+                            Если ни один вкус не понравится питомцу — просто ничего не покупайте. Пробники остаются у вас в подарок. Никаких обязательств.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How It Works Section -->
+                <section class="how-it-works animate-in">
+                    <h2 class="section-title">
+                        <span class="section-title-icon">📋</span>
+                        Как это работает
+                    </h2>
+                    <div class="steps-timeline">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-title">Оформляете заказ</div>
+                                <div class="step-desc">Заполняете форму и оплачиваете только доставку (290 ₽)</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <div class="step-title">Получаете бокс</div>
+                                <div class="step-desc">Курьер привезёт набор пробников уже завтра</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <div class="step-title">Дегустируете</div>
+                                <div class="step-desc">Даёте попробовать коту в течение 2 дней</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <div class="step-title">Заказываете полную версию</div>
+                                <div class="step-desc">Выбираете фаворита и получаете скидку 10% + возврат стоимости доставки</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Testimonials Section -->
+                <section class="testimonials-section animate-in">
+                    <h2 class="section-title">
+                        <span class="section-title-icon">⭐</span>
+                        Отзывы дегустаторов
+                    </h2>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="testimonial-avatar" style="background: linear-gradient(135deg, #FF6B35, #E55A2B);">
+                                    М
+                                </div>
+                                <div class="testimonial-info">
+                                    <div class="testimonial-name">Марина и Рыжик</div>
+                                    <div class="testimonial-pet">Кот, 6 лет • Снижение веса</div>
+                                </div>
+                            </div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">
+                                «Рыжик у нас всегда был пухляшом, ветеринар сказал худеть. Из набора ему больше всего зашёл KARMY — съедает всё до грамма! За месяц сбросили 400 грамм.»
+                            </p>
+                        </div>
+
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="testimonial-avatar" style="background: linear-gradient(135deg, #00B894, #00A383);">
+                                    А
+                                </div>
+                                <div class="testimonial-info">
+                                    <div class="testimonial-name">Алексей и Багира</div>
+                                    <div class="testimonial-pet">Кошка, 4 года • Снижение веса</div>
+                                </div>
+                            </div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">
+                                «Удобно, что не надо покупать большие пакеты вслепую. Пробники спасли от ошибки — оказалось, Royal Canin она ест охотнее. Минус 600 грамм за 2 месяца!»
+                            </p>
+                        </div>
+
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="testimonial-avatar" style="background: linear-gradient(135deg, #6C5CE7, #5B4CDB);">
+                                    Е
+                                </div>
+                                <div class="testimonial-info">
+                                    <div class="testimonial-name">Елена и Пушок</div>
+                                    <div class="testimonial-pet">Кот, 7 лет • Снижение веса</div>
+                                </div>
+                            </div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">
+                                «Сначала сомневалась, но решила попробовать. Кот выбрал Pro Plan, заказали большую пачку. Вес уходит постепенно, но стабильно. Спасибо за сервис!»
+                            </p>
+                        </div>
+
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <div class="testimonial-avatar" style="background: linear-gradient(135deg, #FD79A8, #E84393);">
+                                    О
+                                </div>
+                                <div class="testimonial-info">
+                                    <div class="testimonial-name">Ольга и Марсик</div>
+                                    <div class="testimonial-pet">Кот, 5 лет • Снижение веса</div>
+                                </div>
+                            </div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">
+                                «Очень удобно, что не нужно гадать с кормом. Пробники помогли понять, что именно подходит. Кот доволен, вес снижается. Рекомендую!»
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column - Order Form -->
+            <div>
+                <section class="order-section animate-in">
+                    <h2 class="order-title">Оформить заказ</h2>
+                    <p class="order-subtitle">Заполните форму для быстрой доставки</p>
+
+                    <form onsubmit="submitOrder(event)">
+                        <div class="form-group">
+                            <label class="form-label">Ваше имя *</label>
+                            <input type="text" class="form-input" placeholder="Иван Петров" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Телефон *</label>
+                                <input type="tel" class="form-input" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" placeholder="email@example.com">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Адрес доставки *</label>
+                            <input type="text" class="form-input" placeholder="Город, улица, дом, квартира" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Метро / Район</label>
+                                <input type="text" class="form-input" placeholder="Например: Тверская">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Время доставки</label>
+                                <select class="form-input">
+                                    <option>В любое время</option>
+                                    <option>Утро (9:00-12:00)</option>
+                                    <option>День (12:00-18:00)</option>
+                                    <option>Вечер (18:00-21:00)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Комментарий для курьера</label>
+                            <textarea class="form-textarea" placeholder="Домофон, этаж, оставить у двери..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Имя питомца</label>
+                            <input type="text" class="form-input" placeholder="Например: Рыжик" value="">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Текущий вес питомца (кг)</label>
+                            <input type="number" class="form-input" placeholder="Например: 6.5" step="0.1">
+                        </div>
+
+                        <button type="submit" class="order-btn">
+                            🚚 Заказать за 290 ₽
+                        </button>
+
+                        <p class="order-guarantee">
+                            🔒 Оплата при получении. Нажимая кнопку, вы соглашаетесь с 
+                            <a href="#">политикой конфиденциальности</a> и 
+                            <a href="#">офертой</a>
+                        </p>
+                    </form>
+
+                    <div class="guarantee-box">
+                        <div class="guarantee-icon">🎁</div>
+                        <div class="guarantee-text">
+                            <strong>Бонус за заказ</strong>
+                            При покупке полной пачки в течение 3 дней — скидка 10% + возврат стоимости доставки!
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Micro Footer -->
+    <footer class="micro-footer">
+        <div class="micro-footer-content">
+            <div class="micro-footer-links">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Публичная оферта</a>
+                <a href="#">Контакты</a>
+                <a href="#">Возврат и обмен</a>
+            </div>
+            <div>© PetTaste, 2024 | ИП Петров А.А. | ОГРН XXXXXXXXXXX</div>
+            <div style="margin-top: 0.5rem;">📞 +7 (999) 000-00-00 | 📍 Москва</div>
+        </div>
+    </footer>
+
+    <!-- Order Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-icon">✓</div>
+            <h2 class="modal-title">Заказ оформлен!</h2>
+            <p class="modal-text">
+                Спасибо за заказ! Менеджер свяжется с вами в течение 15 минут 
+                для подтверждения деталей доставки.
+            </p>
+            <button class="modal-btn" onclick="closeModal()">Отлично</button>
+        </div>
+    </div>
+
+    <script>
+        function openQuiz() {
+            alert('Переход на главную страницу для прохождения теста...');
+            window.location.href = 'index.html';
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            document.getElementById('successModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+            alert('Переход на страницу отслеживания заказа...');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+

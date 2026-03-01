@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetTaste — Персональный подбор корма для питомцев</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --secondary: #2D3436;
+            --accent: #00B894;
+            --warm: #FFEAA7;
+            --light: #F8F9FA;
+            --gray: #636E72;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .header-btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .header-btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .header-btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .header-btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFFFFF 50%, #F0FFF9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--warm);
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        .hero-badge-icon {
+            font-size: 1rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--secondary);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .hero-trust {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .trust-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        /* Hero Image */
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .hero-slider {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-slide {
+            position: relative;
+            display: none;
+        }
+
+        .hero-slide.active {
+            display: block;
+            animation: fadeSlide 0.5s ease;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        /* Floating Cards */
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: 10%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            bottom: 15%;
+            right: -5%;
+            animation-delay: 1.5s;
+        }
+
+        .floating-card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .floating-card-1 .floating-card-icon {
+            background: #FFEAA7;
+        }
+
+        .floating-card-2 .floating-card-icon {
+            background: #74B9FF;
+        }
+
+        .floating-card-text {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .floating-card-sub {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Steps Preview */
+        .steps-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .step-preview {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 0 auto 1rem;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0.8;
+                transform: scale(1.02);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Quiz Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--secondary);
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .quiz-progress {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: #E0E0E0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question {
+            margin-bottom: 2rem;
+        }
+
+        .quiz-question-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1rem 1.5rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #FFF5F0;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .quiz-option-icon {
+            font-size: 1.5rem;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .quiz-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .quiz-btn-prev {
+            background: #E0E0E0;
+            color: var(--secondary);
+        }
+
+        .quiz-btn-prev:hover {
+            background: #D0D0D0;
+        }
+
+        .quiz-btn-next {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quiz-btn-next:hover {
+            background: var(--primary-dark);
+        }
+
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-image {
+                order: 1;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-trust {
+                justify-content: center;
+            }
+
+            .steps-preview {
+                text-align: center;
+            }
+
+            .floating-card {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1rem 3rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-slide img {
+                height: 350px;
+            }
+
+            .steps-preview {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .modal {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🐾</div>
+                PetTaste
+            </a>
+            <nav class="nav">
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="#" class="nav-link">О сервисе</a>
+                <a href="#" class="nav-link">Блог</a>
+                <a href="#" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="header-btn header-btn-outline" onclick="openQuiz()">Пройти тест</button>
+                <button class="header-btn header-btn-primary">Войти</button>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-icon">🎁</span>
+                    Пробники бесплатно при первом заказе
+                </div>
+                <h1 class="hero-title">
+                    Подберем <span> индивидуальный </span> корм за 2 минуты
+                </h1>
+                <p class="hero-subtitle">
+                    Не гадайте с рационом. Пройдите анкету, получите персональный 
+                    набор пробников и платите за полную упаковку только того, 
+                    что питомец съел с удовольствием.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="openQuiz()">
+                        🚀 Начать подбор рациона
+                    </button>
+                    <a href="#" class="btn-secondary">
+                        📦 Смотреть каталог
+                    </a>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        Доставка сегодня
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        Одобрено ветеринарами
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        Только оригиналы
+                    </div>
+                </div>
+                <div class="steps-preview">
+                    <div class="step-preview">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Анкета</div>
+                        <div class="step-desc">5 вопросов о питомце</div>
+                    </div>
+                    <div class="step-preview">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Пробники</div>
+                        <div class="step-desc">Бесплатный набор</div>
+                    </div>
+                    <div class="step-preview">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Заказ</div>
+                        <div class="step-desc">Только понравившееся</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-slider">
+                    <div class="hero-slide active" data-slide="0">
+                        <img src="https://image.qwenlm.ai/public_source/0f434efb-f70e-47b5-b633-2eb6ae3d1f41/150d77398-d730-48c7-9d02-1a2686dd3160.png" alt="Счастливая собака с кормом">
+                    </div>
+                    <div class="hero-slide" data-slide="1">
+                        <img src="https://image.qwenlm.ai/public_source/0f434efb-f70e-47b5-b633-2eb6ae3d1f41/15ed75540-37c0-4c79-911b-9fc096820354.png" alt="Счастливая кошка с кормом">
+                    </div>
+                    <div class="slider-dots">
+                        <span class="slider-dot active" data-slide="0"></span>
+                        <span class="slider-dot" data-slide="1"></span>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-1">
+                    <div class="floating-card-icon">🎯</div>
+                    <div>
+                        <div class="floating-card-text">Персональный подбор</div>
+                        <div class="floating-card-sub">По анкете</div>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <div class="floating-card-icon">🎁</div>
+                    <div>
+                        <div class="floating-card-text">Пробники в подарок</div>
+                        <div class="floating-card-sub">Бесплатно</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Modal -->
+    <div class="modal-overlay" id="quizModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeQuiz()">×</button>
+            <h2 class="modal-title">Подбор рациона</h2>
+            <p class="modal-subtitle">Ответьте на несколько вопросов для идеального подбора</p>
+            <div class="quiz-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+                </div>
+                <span id="progressText">1 из 5</span>
+            </div>
+            <div id="quizContent">
+                <!-- Questions will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                dots[i].classList.remove('active');
+            });
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto-advance slider
+        setInterval(nextSlide, 4000);
+
+        // Dot click
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Quiz functionality
+        const quizQuestions = [
+            {
+                title: "Кто ваш питомец?",
+                options: [
+                    { icon: "🐕", text: "Собака" },
+                    { icon: "🐈", text: "Кошка" }
+                ]
+            },
+            {
+                title: "Сколько лет вашему питомцу?",
+                options: [
+                    { icon: "👶", text: "Щенок/Котёнок (до 1 года)" },
+                    { icon: "🧑", text: "Взрослый (1-7 лет)" },
+                    { icon: "👴", text: "Senior (7+ лет)" }
+                ]
+            },
+            {
+                title: "Есть ли особенности здоровья?",
+                options: [
+                    { icon: "✅", text: "Всё отлично" },
+                    { icon: "⚠️", text: "Аллергия" },
+                    { icon: "🤢", text: "Чувствительное пищеварение" },
+                    { icon: "⚖️", text: "Нужно похудеть" }
+                ]
+            },
+            {
+                title: "Какой тип питания сейчас?",
+                options: [
+                    { icon: "🥣", text: "Сухой корм" },
+                    { icon: "🥫", text: "Влажный корм" },
+                    { icon: "🥩", text: "Натуралка" },
+                    { icon: "🔄", text: "Смешанный" }
+                ]
+            },
+            {
+                title: "Куда доставить пробники?",
+                options: [
+                    { icon: "🏠", text: "Домой" },
+                    { icon: "🏢", text: "В офис" },
+                    { icon: "📦", text: "Пункт выдачи" }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let quizAnswers = [];
+
+        function openQuiz() {
+            document.getElementById('quizModal').classList.add('active');
+            currentQuestion = 0;
+            quizAnswers = [];
+            renderQuestion();
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizModal').classList.remove('active');
+        }
+
+        function renderQuestion() {
+            const quizContent = document.getElementById('quizContent');
+            const question = quizQuestions[currentQuestion];
+            
+            // Update progress
+            const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `${currentQuestion + 1} из ${quizQuestions.length}`;
+
+            // Render question
+            quizContent.innerHTML = `
+                <div class="quiz-question">
+                    <h3 class="quiz-question-title">${question.title}</h3>
+                    <div class="quiz-options">
+                        ${question.options.map((option, index) => `
+                            <div class="quiz-option" onclick="selectOption(${index})">
+                                <span class="quiz-option-icon">${option.icon}</span>
+                                <span>${option.text}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn quiz-btn-prev" ${currentQuestion === 0 ? 'disabled' : ''} onclick="prevQuestion()">← Назад</button>
+                    <button class="quiz-btn quiz-btn-next" onclick="nextQuestion()">
+                        ${currentQuestion === quizQuestions.length - 1 ? 'Завершить ✓' : 'Далее →'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectOption(index) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === index) opt.classList.add('selected');
+            });
+            quizAnswers[currentQuestion] = index;
+        }
+
+        function nextQuestion() {
+            if (quizAnswers[currentQuestion] === undefined) {
+                alert('Пожалуйста, выберите вариант ответа');
+                return;
+            }
+            
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                // Quiz completed
+                showQuizResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function showQuizResult() {
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = `
+                <div style="text-align: center; padding: 2rem 0;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Готово!</h3>
+                    <p style="color: var(--gray); margin-bottom: 2rem;">
+                        Мы подобрали 3 идеальных варианта корма для вашего питомца. 
+                        Оставьте контакты, чтобы получить набор пробников бесплатно!
+                    </p>
+                    <form onsubmit="submitQuiz(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="text" placeholder="Ваше имя" required style="padding: 1rem; border: 2px solid #E0E0E0; border-radius: 15px; font-size: 1rem;">
+                        <input type="tel" placeholder="Телефон" required style="padding: 1rem; border: 2px solid #E0E0E0; border-radius: 15px; font-size: 1rem;">
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                            Получить пробники 🎁
+                        </button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            alert('Спасибо! Менеджер свяжется с вами в течение 15 минут для уточнения деталей доставки пробников.');
+            closeQuiz();
+        }
+
+        // Close modal on overlay click
+        document.getElementById('quizModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQuiz();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeQuiz();
+        });
+    </script>
+</body>
+</html>
+
